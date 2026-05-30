@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ankur's TTS Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <h1 id="app-title">Ankur's TTS Studio</h1>
+            <p>Generate spoken audio from text with your local server-side API key.</p>
+          </div>
+          <div class="status-pill" id="status-pill">Ready</div>
+        </header>
+
+        <div class="editor-grid">
+          <section class="composer" aria-label="Text input">
+            <div class="field-head">
+              <label for="text-input">Text</label>
+              <span id="char-count">0</span>
+            </div>
+            <textarea
+              id="text-input"
+              placeholder="Paste the text you want to turn into speech..."
+            ></textarea>
+          </section>
+
+          <aside class="controls" aria-label="Speech controls">
+            <label>
+              <span>Model</span>
+              <select id="model-select"></select>
+            </label>
+
+            <label>
+              <span>Voice</span>
+              <select id="voice-select"></select>
+            </label>
+
+            <label>
+              <span>Format</span>
+              <select id="format-select"></select>
+            </label>
+
+            <label>
+              <span>Speed <strong id="speed-value">1.00x</strong></span>
+              <input id="speed-input" type="range" min="0.25" max="4" step="0.05" value="1" />
+            </label>
+
+            <label>
+              <span>Style instructions</span>
+              <textarea
+                id="instructions-input"
+                rows="4"
+                placeholder="Example: Speak warmly, with calm pacing and clear articulation."
+              ></textarea>
+            </label>
+
+            <p class="hint" id="model-hint"></p>
+
+            <button id="generate-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              Start Audio
+            </button>
+          </aside>
+        </div>
+
+        <section class="player-strip" aria-label="Generated audio">
+          <audio id="audio-player" controls></audio>
+          <a id="download-link" download="speech.mp3" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14"></path>
+            </svg>
+            Download
+          </a>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
